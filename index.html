@@ -1,4 +1,22 @@
+### คำอธิบายการทำงานของแต่ละคำสั่ง
 
+* `echo "# Picpw.github.io" >> README.md`: สร้างไฟล์เอกสาร README.md และพิมพ์ข้อความชื่อโปรเจกต์ลงในไฟล์เพื่อเป็นเอกสารแนะนำเบื้องต้น
+* `git init`: กำหนดให้โฟลเดอร์ปัจจุบันเริ่มต้นการทำงานของระบบ Git (Initializes Local Repository)
+* `git add README.md`: นำไฟล์ README.md เพิ่มเข้าไปยัง Staging Area เพื่อรอการบันทึกสถานะ
+* `git commit -m "first commit"`: ทำการบันทึกประวัติการเปลี่ยนแปลงของไฟล์ (Snapshot) พร้อมกำหนดข้อความกำกับว่า "first commit"
+* `git branch -M main`: เปลี่ยนชื่อแขนงหลัก (Branch) ให้เป็นชื่อ `main` ตามมาตรฐานปัจจุบัน
+* `git remote add origin https://github.com/Picpw/Picpw.github.io.git`: สร้างการเชื่อมโยงระหว่าง Local Repository ในเครื่องไปยัง Remote Repository บน GitHub ภายใต้ชื่อย่อ `origin`
+* `git push -u origin main`: อัปโหลดชุดไฟล์และประวัติการบันทึกทั้งหมดขึ้นสู่ Branch `main` บน GitHub พร้อมทั้งตั้งค่าความสัมพันธ์ในการส่งข้อมูลครั้งถัดไป (-u)
+
+
+
+
+
+## ส่วนที่ 2: โค้ดโครงสร้างหน้าเว็บไซต์ (index.html)
+
+ทำหน้าที่เป็นไฟล์หลักในการเข้าถึงเว็บไซต์ กำหนดโครงสร้างเนื้อหาเชิงความหมาย (Semantic Structure) เช่น ส่วนหัว ข้อมูลแนะนำตัว ผลงาน ทักษะ และการติดต่อ พร้อมทั้งทำหน้าที่เรียกใช้งานไฟล์ตกแต่งและสคริปต์การทำงาน
+
+```html
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -35,3 +53,38 @@
   </section>
 
   <!-- ส่วนแสดงทักษะ -->
+  <section id="skills">
+    <h2>ทักษะของผม</h2>
+    <ul>
+      <li>HTML, CSS, JavaScript</li>
+      <li>Python, Django</li>
+      <li>Git และ GitHub</li>
+      <li>การออกแบบ UI/UX</li>
+    </ul>
+  </section>
+
+  <!-- ส่วนติดต่อและลิขสิทธิ์ -->
+  <footer>
+    <p>ติดต่อผมได้ที่: <a href="mailto:somchai@example.com">somchai@example.com</a></p>
+    <p>&copy; <span id="year"></span> SOMCHAI. All rights reserved.</p>
+  </footer>
+
+  <!-- ลิงก์ไปยัง JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
+คำอธิบายโครงสร้าง HTML
+<!DOCTYPE html> และ <html lang="th">: ระบุมาตรฐานเอกสาร HTML5 และระบุว่าเนื้อหาหลักของหน้านี้เป็นภาษาไทย
+โครงสร้างภายในแท็ก <head>:
+<meta charset="UTF-8">: เข้ารหัสอักขระแบบสากล รองรับการแสดงผลภาษาไทยและสัญลักษณ์พิเศษโดยไม่ผิดเพี้ยน
+<meta name="viewport" content="width=device-width, initial-scale=1.0">: ควบคุมขอบเขตการมองเห็นของหน้าเว็บ ปรับสัดส่วนให้รองรับหน้าจออุปกรณ์พกพา (Responsive Web Design)
+<meta name="description" content="...">: คำอธิบายย่อของเนื้อหาเว็บไซต์ สำหรับการจัดอันดับบนระบบสืบค้น (Search Engine Optimization - SEO)
+<title>: กำหนดชื่อที่แสดงบนแท็บของโปรแกรมท่องเว็บ
+<link rel="stylesheet" href="style.css">: นำเข้าไฟล์ Cascading Style Sheets (CSS) จากภายนอกเข้ามาใช้งาน
+โครงสร้างเนื้อหาภายในแท็ก <body>:
+<header>: พื้นที่ส่วนหัวของหน้าเว็บ แสดงชื่อตัวตนและคำอธิบายสั้น ๆ ผ่านหัวข้อระดับ <h1>
+<section id="about">: กล่องเนื้อหาประวัติส่วนตัวและวิสัยทัศน์
+<section id="projects">: กล่องแสดงผลงาน โดยแยกแต่ละโครงการผ่านแท็ก <div class="project"> เพื่อความสะดวกในการจัดรูปแบบ
+<section id="skills">: รายการทักษะความชำนาญ แสดงผลในรูปแบบรายการสัญลักษณ์ (<ul> และ <li>)
+<footer>: ข้อมูลปิดท้ายหน้าเว็บ ระบุช่องทางติดต่อด่วนผ่านลิงก์อีเมล (mailto:) และช่องว่าง <span id="year"> สำหรับรับค่าปีปัจจุบัน
+<script src="script.js"></script>: นำเข้าไฟล์ JavaScript โดยจัดวางไว้ท้ายสุดของ <body> เพื่อให้เบราว์เซอร์เรนเดอร์โครงสร้างหน้าตาเว็บไซต์เสร็จสิ้นก่อนเริ่มประมวลผลโค้ดสคริปต์
